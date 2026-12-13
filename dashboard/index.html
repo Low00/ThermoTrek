@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThermoTrek | Dasbor pendamping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ThermoTrek</h1>
+    <span id="koneksi" class="koneksi">Belum tersambung</span>
+  </header>
+
+  <main>
+    <section id="sos" class="sos" role="alert" hidden>
+      <div>
+        <h2>SOS diterima</h2>
+        <p id="sos-detail"></p>
+      </div>
+      <div class="sos-aksi">
+        <a id="sos-peta" target="_blank" rel="noopener">Buka lokasi di peta</a>
+        <button id="sos-tutup">Sudah ditangani</button>
+      </div>
+    </section>
+
+    <section id="status" class="status" data-status="kosong" aria-live="polite">
+      <p id="status-judul" class="status-judul">Menunggu data</p>
+      <p id="status-pesan">Nyalakan rompi atau jalankan mode demo.</p>
+      <ol class="tingkat">
+        <li data-tingkat="normal">Normal</li>
+        <li data-tingkat="waspada">Waspada</li>
+        <li data-tingkat="darurat">Darurat</li>
+      </ol>
+      <p id="status-waktu" class="waktu"></p>
+    </section>
+
+    <dl class="angka">
+      <div><dt>Suhu kulit</dt><dd><span id="suhuKulit">–</span> °C</dd></div>
+      <div><dt>SpO2</dt><dd><span id="spo2">–</span> %</dd></div>
+      <div><dt>Detak jantung</dt><dd><span id="bpm">–</span> bpm</dd></div>
+      <div><dt>Ketinggian</dt><dd><span id="ketinggian">–</span> mdpl</dd></div>
+      <div><dt>Level pemanas</dt><dd><span id="levelPad">–</span> %</dd></div>
+      <div><dt>Baterai</dt><dd><span id="baterai">–</span> %</dd></div>
+    </dl>
+
+    <!-- BAGIAN FIO -->
+    <section class="panel">
+      <h2>Riwayat (ThingSpeak)</h2>
+      <p id="riwayat-info" class="kosong">Grafik belum dibuat.</p>
+      <div class="grafik"><canvas id="grafik-suhu"></canvas></div>
+      <div class="grafik"><canvas id="grafik-spo2"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Catatan kejadian</h2>
+      <ul id="log"><li class="kosong">Belum ada kejadian.</li></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/bus.js"></script>
+  <script src="js/status.js"></script>
+  <script src="js/riwayat.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/mqtt.js"></script>
+</body>
+</html>
